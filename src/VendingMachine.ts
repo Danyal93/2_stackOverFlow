@@ -1,7 +1,7 @@
-import type { Coin } from "./entities/Coin.js"
-import { Inventory } from "./entities/Inventory.js"
-import { Item } from "./entities/Item.js"
-import { ProductSelectionState, type MachineState } from "./state/MachineState.js"
+import type { Coin } from "./entities/Coin"
+import { Inventory } from "./entities/Inventory"
+import { Item } from "./entities/Item"
+import { ProductSelectionState, type MachineState } from "./state/MachineState"
 
 
 
@@ -56,6 +56,14 @@ export class VendingMachine {
     reset() {
         this.balance = 0
         this.selectedItemCode = undefined
+    }
+    displayInventory() {
+        const data = Array.from(this.inventory.productMap.entries()).reduce((acc, itemDetail) => {
+            acc.push({ quantity: itemDetail[1][0], ...itemDetail[1][1] });
+            return acc;
+        }, [] as Array<{ quantity: number } & Item>);
+        console.table(data)
+
     }
 }
 
