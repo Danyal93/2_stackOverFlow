@@ -1,7 +1,8 @@
 {
-  "name": "2_stackoverflow",
+  "name": "vending_machine",
   "version": "1.0.0",
   "main": "index.js",
+  "type": "module",
   "scripts": {
     "start": "ts-node src/index.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
